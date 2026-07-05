@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Vinod Chauhan | Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & THEME (Unique Professional Palette) --- */
+        :root {
+            --bg-primary: #0f172a;       /* Deep Slate Blue/Charcoal */
+            --bg-secondary: #1e293b;     /* Card/Section Background */
+            --accent-teal: #0d9488;      /* Primary Professional Teal */
+            --accent-glow: #14b8a6;      /* Bright Neon Teal for hovers */
+            --text-main: #f8fafc;        /* Off-White */
+            --text-muted: #94a3b8;       /* Muted Grey */
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-glow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-content h3 {
+            color: var(--accent-glow);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            color: var(--accent-glow);
+            border: 2px solid var(--accent-glow);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--accent-glow);
+            color: var(--bg-primary);
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.4);
+        }
+
+        .hero-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .img-container {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-teal);
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(13, 148, 136, 0.3);
+            transition: var(--transition);
+        }
+
+        .img-container:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 40px rgba(20, 184, 166, 0.5);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-glow);
+            border-radius: 2px;
+        }
+
+        /* --- ABOUT & SKILLS --- */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.2rem;
+            gap: 3rem;
+        }
+
+        @media(min-width: 768px) {
+            .about-layout { grid-template-columns: 1fr 1fr; }
+        }
+
+        .about-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: var(--accent-glow);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-glow);
+        }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags span {
+            background: rgba(13, 148, 136, 0.15);
+            color: var(--accent-glow);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .project-link {
+            color: var(--accent-glow);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--accent-glow);
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border-radius: 4px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--accent-glow);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media(max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+                padding-top: 8rem;
+                gap: 2rem;
+            }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { margin: 0 auto 2rem auto; }
+            .nav-links { display: none; } /* Simplified for single file example */
+            .img-container { width: 240px; height: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">AJAY<span>.CV</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h3>Welcome to my universe</h3>
+            <h1>Hi, I'm Ajay Vinod Chauhan</h1>
+            <h2>BSc Computer Science Student</h2>
+            <p>A passionate developer currently in Third Year (TY), focused on building interactive, clean, and functional web applications.</p>
+            <a href="#contact" class="btn">Let's Connect</a>
+        </div>
+        <div class="hero-img">
+            <div class="img-container">
+                <!-- Replace 'profile.jpg' with your actual image file or URL -->
+                <img src="C:\Users\Rohit\Downloads\WhatsApp Image 2026-07-05 at 10.09.59 PM.jpeg" alt="Ajay Vinod Chauhan Image" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=500&q=80'">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-layout">
+            <div class="about-box">
+                <p>Hello! I am Ajay, currently pursuing my <strong>BSc in Computer Science (TY B.Sc. CS)</strong>. I thrive on solving logical challenges and translating them into dynamic web interfaces.</p>
+                <p>My academic path has grounded me firmly in core computer science elements, while practical self-guided projects continuously shape my toolkit for the evolving modern web ecosystem.</p>
+                <a href="#" class="btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Download Resume</a>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 1.5rem;">Core Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-card"><i class="fab fa-html5"></i><p>HTML5</p></div>
+                    <div class="skill-card"><i class="fab fa-css3-alt"></i><p>CSS3</p></div>
+                    <div class="skill-card"><i class="fab fa-js"></i><p>JavaScript</p></div>
+                    <div class="skill-card"><i class="fas fa-code"></i><p>C++ / Java</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Projects Showcase</h2>
+        <div class="projects-grid">
+            
+            <!-- PROJECT 1: RESUME BUILDER -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3 style="color: var(--accent-glow);"><i class="fas fa-file-invoice" style="margin-right: 8px;"></i> Resume Builder Application</h3>
+                    <p>A powerful, intuitive web utility engineered to build professional resumes on the fly. Users can fill structured modules seamlessly and output beautifully organized templates instantly.</p>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS3 Layouts</span>
+                        <span>JavaScript Dom</span>
+                    </div>
+                    <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- PLACEHOLDER PROJECT 2 -->
+            <div class="project-card">
+                <div class="project-info">
+                    <h3><i class="fas fa-globe" style="margin-right: 8px;"></i> Personal Portfolio Website</h3>
+                    <p>A completely custom, lightning-fast responsive portfolio configured to present skills, architecture backgrounds, and active development pipelines.</p>
+                    <div class="tech-tags">
+                        <span>Semantic HTML</span>
+                        <span>Custom CSS Variable</span>
+                        <span>Vanilla JS</span>
+                    </div>
+                    <a href="#" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's talk about projects</h3>
+                <p>I am always looking forward to open source contributions, creative collaborations, or entry-level professional avenues.</p>
+                <div class="contact-details">
+                    <div class="contact-item"><i class="fas fa-envelope"></i> <span>ajay.chauhan@example.com</span></div>
+                    <div class="contact-item"><i class="fas fa-graduation-cap"></i> <span>TY B.Sc Computer Science</span></div>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <span>India</span></div>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Ajay Vinod Chauhan. Handcrafted with precision.</p>
+    </footer>
+
+    <!-- INTERACTIVE NAVIGATION JAVASCRIPT -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLi = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLi.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
